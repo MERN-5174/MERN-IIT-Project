@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const { error } = require("./utils/utils");
+const { error } = require("../utils/utils");
 
 function authenticate(req, res, next) {
   const authorization = req.headers.authorization || "";

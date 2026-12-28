@@ -3,7 +3,7 @@ dotenv.config();
 
 const express = require("express");
 // const usersRouter = require("./users");
-// const coursesRouter = require("./courses");
+const coursesRouter = require("./routes/courseManagement");
 // const modulesRouter = require("./modules");
 const schedulesRouter = require("./routes/schedules");
 // const logsRouter = require("./logs");
@@ -19,9 +19,9 @@ app.get("/test", (req, res) => {
 });
 
 // app.use(usersRouter);
-// app.use(coursesRouter);
+app.use("/course",coursesRouter);
 // app.use(modulesRouter);
-// app.use(schedulesRouter);
+app.use(schedulesRouter);
 // app.use(logsRouter);
 // app.use(dashboardRouter);
 

@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:4444/module/:id
+method: GET
+pathVariables:
+  id: "3"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 503

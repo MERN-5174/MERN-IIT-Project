@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:4444/schedule/weekly/:id
+method: GET
+pathVariables:
+  - key: id
+    value: "2"
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 1520

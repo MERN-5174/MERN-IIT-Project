@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:4444/module/course/:id
+method: GET
+pathVariables:
+  id: "1"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 1000

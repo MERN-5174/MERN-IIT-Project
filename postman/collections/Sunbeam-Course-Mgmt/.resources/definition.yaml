@@ -1,0 +1,21 @@
+$kind: collection
+variables:
+  - key: json_web_token_111h
+    secret: true
+    disabled: false
+  - key: adminToken
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: local
+        secretId: 1d530395-bb10-4336-bc17-19b549e014bd
+        vaultId: local
+  - key: staffTokenAarav
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: local
+        secretId: a693a6f8-060b-433e-8329-8266394812cd
+        vaultId: local

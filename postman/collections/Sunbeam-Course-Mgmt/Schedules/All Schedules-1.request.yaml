@@ -1,0 +1,9 @@
+$kind: http-request
+name: All Schedules
+url: http://localhost:4444/schedule/all
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 4000

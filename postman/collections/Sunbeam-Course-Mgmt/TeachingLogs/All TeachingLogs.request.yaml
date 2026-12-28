@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:4444/logs/all
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 4000

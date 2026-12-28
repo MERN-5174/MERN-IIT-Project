@@ -10,7 +10,7 @@ const schedulesRouter = require("./routes/schedules");
 const logsRouter = require("./routes/teachingLogs");
 const staffRouter = require("./routes/staff");
 const { error } = require("./utils/utils");
-// const modulesRouter = require("./modules");
+const moduleRoutes = require("./routes/moduleRoutes");
 
 const app = express();
 
@@ -31,7 +31,7 @@ app.use("/course",coursesRouter);
 app.use("/schedule",schedulesRouter);
 app.use("/logs",logsRouter);
 app.use("/staff", staffRouter);
-// app.use(modulesRouter);
+app.use("/module", moduleRoutes);
 // app.use(dashboardRouter);
 
 // Global error handling middleware

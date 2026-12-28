@@ -75,3 +75,48 @@ CREATE TABLE IF NOT EXISTS teaching_logs (
   UNIQUE KEY uq_teaching_log_schedule_staff (schedule_id, staff_id),
   INDEX idx_logs_status (status)
 );
+
+ALTER TABLE schedules
+  MODIFY status ENUM('scheduled', 'completed', 'cancelled', 'missed')
+  NOT NULL DEFAULT 'scheduled';
+
+CREATE TABLE IF NOT EXISTS schedule_staff (
+  schedule_id INT UNSIGNED NOT NULL,
+  staff_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (schedule_id, staff_id),
+  CONSTRAINT fk_schedule_staff_schedule
+    FOREIGN KEY (schedule_id) REFERENCES schedules (schedule_id) ON DELETE CASCADE,
+  CONSTRAINT fk_schedule_staff_user
+    FOREIGN KEY (staff_id) REFERENCES users (user_id),
+  INDEX idx_schedule_staff_staff (staff_id)
+);
+
+INSERT IGNORE INTO schedule_staff (schedule_id, staff_id)
+SELECT schedule_id, staff_id FROM schedules;
+
+CREATE TABLE IF NOT EXISTS weekly_schedules (
+  weekly_schedule_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  course_id INT UNSIGNED NOT NULL,
+  module_id INT UNSIGNED NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  working_days JSON NOT NULL,
+  sessions JSON NOT NULL,
+  created_by INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_weekly_course FOREIGN KEY (course_id) REFERENCES courses (course_id),
+  CONSTRAINT fk_weekly_module FOREIGN KEY (module_id) REFERENCES modules (module_id) ON DELETE SET NULL,
+  CONSTRAINT fk_weekly_creator FOREIGN KEY (created_by) REFERENCES users (user_id),
+  INDEX idx_weekly_dates (start_date, end_date)
+);
+
+CREATE TABLE IF NOT EXISTS weekly_schedule_daily (
+  weekly_schedule_id INT UNSIGNED NOT NULL,
+  schedule_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (weekly_schedule_id, schedule_id),
+  UNIQUE KEY uq_weekly_daily_schedule (schedule_id),
+  CONSTRAINT fk_weekly_daily_plan
+    FOREIGN KEY (weekly_schedule_id) REFERENCES weekly_schedules (weekly_schedule_id) ON DELETE CASCADE,
+  CONSTRAINT fk_weekly_daily_schedule
+    FOREIGN KEY (schedule_id) REFERENCES schedules (schedule_id) ON DELETE CASCADE
+);

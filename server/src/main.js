@@ -4,7 +4,7 @@ dotenv.config();
 
 const express = require("express");
 
-// const usersRouter = require("./users");
+const authRouter = require("./routes/authRouter");
 const coursesRouter = require("./routes/courseManagement");
 const schedulesRouter = require("./routes/schedules");
 const logsRouter = require("./routes/teachingLogs");
@@ -26,7 +26,7 @@ app.get("/test", (req, res) => {
 });
 
 // Existing routes
-// app.use(usersRouter);
+app.use("/auth", authRouter);
 app.use("/course",coursesRouter);
 app.use("/schedule",schedulesRouter);
 app.use("/logs",logsRouter);

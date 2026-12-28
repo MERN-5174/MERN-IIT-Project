@@ -19,7 +19,7 @@ const {
 
 const router = express.Router();
 
-router.post("/schedule/add", authenticate, requireRole("admin"), async (req, res, next) => {
+router.post("/add", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const schedule = normalizeSchedule(req.body);
     await validateReferences(db, schedule.courseId, schedule.moduleId, schedule.staffIds);
@@ -39,7 +39,7 @@ router.post("/schedule/add", authenticate, requireRole("admin"), async (req, res
   }
 });
 
-router.get("/schedule/all", authenticate, requireRole("admin"), async (req, res, next) => {
+router.get("/all", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     res.json(success(await getSchedules()));
   } catch (err) {
@@ -47,7 +47,7 @@ router.get("/schedule/all", authenticate, requireRole("admin"), async (req, res,
   }
 });
 
-router.get("/schedule/my", authenticate, requireRole("staff"), async (req, res, next) => {
+router.get("/my", authenticate, requireRole("staff"), async (req, res, next) => {
   try {
     const schedules = await getSchedules(
       "JOIN schedule_staff ss ON ss.schedule_id = s.schedule_id WHERE ss.staff_id = ?",
@@ -59,7 +59,7 @@ router.get("/schedule/my", authenticate, requireRole("staff"), async (req, res, 
   }
 });
 
-router.get("/schedule/:scheduleId", authenticate, requireRole("admin", "staff"), async (req, res, next) => {
+router.get("/:scheduleId", authenticate, requireRole("admin", "staff"), async (req, res, next) => {
   try {
     const schedule = await getSchedule(req.params.scheduleId);
     if (!schedule) return res.status(404).json(error("Schedule not found"));
@@ -72,7 +72,7 @@ router.get("/schedule/:scheduleId", authenticate, requireRole("admin", "staff"),
   }
 });
 
-router.put("/schedule/:scheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
+router.put("/:scheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
   const scheduleId = Number(req.params.scheduleId);
   try {
     const current = await getSchedule(scheduleId);
@@ -123,7 +123,7 @@ router.put("/schedule/:scheduleId", authenticate, requireRole("admin"), async (r
   }
 });
 
-router.delete("/schedule/:scheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
+router.delete("/:scheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const scheduleId = Number(req.params.scheduleId);
     const [rows] = await db.execute("SELECT schedule_id FROM schedules WHERE schedule_id = ?", [scheduleId]);
@@ -169,7 +169,7 @@ async function getWeeklySchedule(weeklyScheduleId, includeGenerated = false) {
   return result;
 }
 
-router.post("/schedule/weekly/add", authenticate, requireRole("admin"), async (req, res, next) => {
+router.post("/weekly/add", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const plan = buildWeeklyPlan(req.body);
     const generated = await validatePlan(db, plan);
@@ -201,7 +201,7 @@ router.post("/schedule/weekly/add", authenticate, requireRole("admin"), async (r
   }
 });
 
-router.get("/schedule/weekly/all", authenticate, requireRole("admin"), async (req, res, next) => {
+router.get("/weekly/all", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const [rows] = await db.execute("SELECT * FROM weekly_schedules ORDER BY start_date, weekly_schedule_id");
     res.json(success(rows.map(weeklyResponse)));
@@ -210,7 +210,7 @@ router.get("/schedule/weekly/all", authenticate, requireRole("admin"), async (re
   }
 });
 
-router.get("/schedule/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
+router.get("/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const schedule = await getWeeklySchedule(req.params.weeklyScheduleId, true);
     if (!schedule) return res.status(404).json(error("Weekly schedule not found"));
@@ -247,7 +247,7 @@ async function deleteGeneratedSchedules(connection, scheduleIds) {
   );
 }
 
-router.put("/schedule/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
+router.put("/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const weeklyScheduleId = Number(req.params.weeklyScheduleId);
     const existing = await getWeeklySchedule(weeklyScheduleId);
@@ -287,7 +287,7 @@ router.put("/schedule/weekly/:weeklyScheduleId", authenticate, requireRole("admi
   }
 });
 
-router.delete("/schedule/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
+router.delete("/weekly/:weeklyScheduleId", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const weeklyScheduleId = Number(req.params.weeklyScheduleId);
     const existing = await getWeeklySchedule(weeklyScheduleId);

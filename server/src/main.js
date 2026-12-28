@@ -6,11 +6,11 @@ const express = require("express");
 
 // const usersRouter = require("./users");
 const coursesRouter = require("./routes/courseManagement");
-// const modulesRouter = require("./modules");
 const schedulesRouter = require("./routes/schedules");
-const staffRouter = require("./routes/staff.routes");
-
+const logsRouter = require("./routes/teachingLogs");
+const staffRouter = require("./routes/staff");
 const { error } = require("./utils/utils");
+// const modulesRouter = require("./modules");
 
 const app = express();
 
@@ -28,13 +28,11 @@ app.get("/test", (req, res) => {
 // Existing routes
 // app.use(usersRouter);
 app.use("/course",coursesRouter);
-// app.use(modulesRouter);
-app.use(schedulesRouter);
-// app.use(logsRouter);
-// app.use(dashboardRouter);
-
-// Staff Management routes
+app.use("/schedule",schedulesRouter);
+app.use("/logs",logsRouter);
 app.use("/staff", staffRouter);
+// app.use(modulesRouter);
+// app.use(dashboardRouter);
 
 // Global error handling middleware
 app.use((err, req, res, next) => {
@@ -51,7 +49,6 @@ app.use((err, req, res, next) => {
   );
 });
 
-// Start server
 const port = Number(process.env.CMSPORT || 4444);
 
 app.listen(port, () => {

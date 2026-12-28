@@ -8,7 +8,7 @@ const {
 const router = express.Router();
 
 // Staff submits one teaching log for each assigned session.
-router.post("/logs/add", authenticate, requireRole("staff"), async (req, res, next) => {
+router.post("/add", authenticate, requireRole("staff"), async (req, res, next) => {
   try {
     const data = validateLog(req.body);
     const log = await createLog(data, req.user.id);
@@ -19,7 +19,7 @@ router.post("/logs/add", authenticate, requireRole("staff"), async (req, res, ne
 });
 
 // Staff can view only their own submitted logs.
-router.get("/logs/my", authenticate, requireRole("staff"), async (req, res, next) => {
+router.get("/my", authenticate, requireRole("staff"), async (req, res, next) => {
   try {
     res.json(success(await getLogs("WHERE tl.staff_id = ?", [req.user.id])));
   } catch (err) {
@@ -28,7 +28,7 @@ router.get("/logs/my", authenticate, requireRole("staff"), async (req, res, next
 });
 
 // Admin can view all teaching logs.
-router.get("/logs/all", authenticate, requireRole("admin"), async (req, res, next) => {
+router.get("/all", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     res.json(success(await getLogs()));
   } catch (err) {
@@ -37,7 +37,7 @@ router.get("/logs/all", authenticate, requireRole("admin"), async (req, res, nex
 });
 
 // Admin can view any log; staff can view only their own.
-router.get("/logs/:logId", authenticate, requireRole("admin", "staff"), async (req, res, next) => {
+router.get("/:logId", authenticate, requireRole("admin", "staff"), async (req, res, next) => {
   try {
     const log = await getLog(req.params.logId);
     if (!log) return res.status(404).json(error("Teaching log not found"));
@@ -52,7 +52,7 @@ router.get("/logs/:logId", authenticate, requireRole("admin", "staff"), async (r
 
 // Staff can edit only their own pending or rejected logs.
 // The scheduleId in the request body is retained for API consistency but cannot move a log to another session.
-router.put("/logs/:logId", authenticate, requireRole("staff"), async (req, res, next) => {
+router.put("/:logId", authenticate, requireRole("staff"), async (req, res, next) => {
   try {
     const existing = await getLog(req.params.logId);
     if (!existing) return res.status(404).json(error("Teaching log not found"));
@@ -68,7 +68,7 @@ router.put("/logs/:logId", authenticate, requireRole("staff"), async (req, res, 
 });
 
 // Staff can delete only their own pending or rejected logs.
-router.delete("/logs/:logId", authenticate, requireRole("staff"), async (req, res, next) => {
+router.delete("/:logId", authenticate, requireRole("staff"), async (req, res, next) => {
   try {
     await deleteLog(req.params.logId, req.user.id);
     res.json(success({ logId: Number(req.params.logId) }, "Teaching log deleted successfully"));
@@ -78,7 +78,7 @@ router.delete("/logs/:logId", authenticate, requireRole("staff"), async (req, re
 });
 
 // Admin reviews a pending teaching log.
-router.put("/logs/:logId/review", authenticate, requireRole("admin"), async (req, res, next) => {
+router.put("/:logId/review", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const status = String(req.body.status || "").toLowerCase();
     const log = await reviewLog(req.params.logId, status, req.body.rejectionReason);

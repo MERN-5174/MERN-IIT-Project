@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:4444/course/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"courseName\": \"MERN Stack Development\",\r
+
+    \    \"description\": \"Complete MERN Stack Course\",\r
+
+    \    \"startDate\": \"2027-01-04\",\r
+
+    \    \"endDate\": \"2027-03-31\",\r
+
+    \    \"totalPlannedHours\": 120,\r
+
+    \    \"status\": \"upcoming\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 468

@@ -13,11 +13,11 @@ body:
 
     \    \"phone\": \"8745961230\",\r
 
-    \    \"designation\": \"Trainer\"    \r
+    \    \"designation\": \"MERN Full Stack Trainer\"    \r
 
     }"
 auth:
   type: bearer
   credentials:
     token: "{{adminToken}}"
-order: 3000
+order: 4000

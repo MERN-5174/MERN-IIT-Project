@@ -1,4 +1,5 @@
 $kind: http-request
+name: Update Staff
 url: http://localhost:4444/staff/update/6
 method: PUT
 body:
@@ -20,4 +21,4 @@ auth:
   type: bearer
   credentials:
     token: "{{adminToken}}"
-order: 4000
+order: 5000

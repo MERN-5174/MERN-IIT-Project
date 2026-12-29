@@ -10,7 +10,7 @@ const {
 const router = express.Router();
 
 // Admin and Staff Login
-router.post("/login", async (req, res, next) => {
+router.post("/auth/login", async (req, res, next) => {
   try {
     const result = await loginUser(req.body);
 

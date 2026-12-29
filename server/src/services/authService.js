@@ -1,54 +1,142 @@
-const express = require("express");
-const bcrypt = require("bcryptjs")
-const db = require("../db/dbCon")
-const jwt = require("jsonwebtoken")
 
-async function loginUser(body) {
-  const { email, password } = body || {};
-  if (!email || !password)
-    return res.status(400).json(error("Email and password are required"));
-  if (!process.env.JWT_SECRET)
-    return res.status(500).json(error("JWT_SECRET is not configured"));
+const db = require("../db/dbCon");
 
-  const [rows] = await db.execute(
-    "SELECT * FROM users WHERE email = ? LIMIT 1",
-    [email],
-  );
-  const user = rows[0];
-  if (!user || user.status !== "active") {
-    return res.status(401).json(error("Invalid email or password"));
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+
+const { apiError } = require("../utils/utils");
+
+// Validate email
+function emailValue(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    throw apiError(400, "Email is required");
   }
 
-  const storedPassword = String(user.password || "");
-  const isHash = /^\$2[aby]\$/.test(storedPassword);
-  const passwordMatches = isHash
-    ? await bcrypt.compare(password, storedPassword)
-    : password === storedPassword;
+  const email = value.trim().toLowerCase();
 
-  if (!passwordMatches)
-    return res.status(401).json(error("Invalid email or password"));
-
-  if (!isHash) {
-    const passwordHash = await bcrypt.hash(password, 10);
-    await db.execute("UPDATE users SET password = ? WHERE user_id = ?", [
-      passwordHash,
-      user.user_id,
-    ]);
+  if (
+    email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    throw apiError(400, "Please provide a valid email address");
   }
 
-  const token = jwt.sign(
-    { id: user.user_id, role: user.role },
-    process.env.JWT_SECRET,
-    { expiresIn: "8h" },
-  );
+  return email;
+}
 
+// Validate password
+function passwordValue(value) {
+  if (typeof value !== "string" || !value) {
+    throw apiError(400, "Password is required");
+  }
+
+  return value;
+}
+
+// Normalize login request
+function normalizeLogin(body = {}) {
   return {
-    userId: user.user_id,
-    name: user.name,
-    email: user.email,
-    role: user.role,
-    token: token
+    email: emailValue(body.email),
+    password: passwordValue(body.password),
   };
 }
 
-module.exports = { loginUser };
+// Find user by email
+async function getUserByEmail(email) {
+  const [rows] = await db.execute(
+    `SELECT
+      user_id,
+      name,
+      email,
+      password,
+      role,
+      status
+    FROM users
+    WHERE email = ?
+    LIMIT 1`,
+    [email],
+  );
+
+  return rows.length ? rows[0] : null;
+}
+
+// Verify user password
+async function verifyPassword(password, passwordHash) {
+  return bcrypt.compare(password, passwordHash);
+}
+
+// Generate JWT token
+function generateToken(user) {
+  if (!process.env.JWT_SECRET) {
+    throw apiError(500, "Authentication configuration error");
+  }
+
+  return jwt.sign(
+    {
+      id: user.user_id,
+      email: user.email,
+      role: user.role,
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+    },
+  );
+}
+
+// Authenticate user
+async function loginUser(body = {}) {
+  const credentials = normalizeLogin(body);
+
+  const user = await getUserByEmail(credentials.email);
+
+  // Do not reveal whether an email exists
+  if (!user) {
+    throw apiError(401, "Invalid email or password");
+  }
+
+  // Only active accounts can log in
+  if (String(user.status).toLowerCase() !== "active") {
+    throw apiError(403, "Your account is inactive. Please contact the administrator");
+  }
+
+  // Only Admin and Staff can access this login API
+  const role = String(user.role).toLowerCase();
+
+  if (!["admin", "staff"].includes(role)) {
+    throw apiError(403, "You are not authorized to access this application");
+  }
+
+  // Verify password
+  const isPasswordValid = await verifyPassword(
+    credentials.password,
+    user.password,
+  );
+
+  if (!isPasswordValid) {
+    throw apiError(401, "Invalid email or password");
+  }
+
+  // Generate JWT
+  const token = generateToken(user);
+
+  return {
+    user: {
+      userId: user.user_id,
+      name: user.name,
+      email: user.email,
+      role,
+    },
+    token,
+  };
+}
+
+module.exports = {
+  emailValue,
+  passwordValue,
+  normalizeLogin,
+  getUserByEmail,
+  verifyPassword,
+  generateToken,
+  loginUser,
+};

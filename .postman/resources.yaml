@@ -2,6 +2,13 @@
 workspace:
   id: 05b3a3fb-bb50-4ba3-82b5-75ffcfd8dbdc
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Sunbeam-Course-Mgmt: 60972250-40e54b0b-6898-45ea-959d-174ec003f78d
+  globals:
+    ../postman/globals/workspace.globals.yaml: 2f0c6d25-925f-4ef0-8421-db01547d96a3
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

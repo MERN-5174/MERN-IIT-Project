@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:4444/staff/activate/6
+method: PUT
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 5404

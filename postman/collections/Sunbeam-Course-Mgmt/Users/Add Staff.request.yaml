@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:4444/staff/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"Junaid Jamadar\",\r
+
+    \    \"email\": \"junaidjamadar@gmail.com\",\r
+
+    \    \"password\": \"demo@123\",\r
+
+    \    \"phone\": \"8745961230\",\r
+
+    \    \"designation\": \"Trainer\"    \r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 3000

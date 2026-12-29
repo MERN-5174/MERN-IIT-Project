@@ -1,14 +1,3 @@
--- ============================================================
--- Sunbeam Course Management - Realistic Sample Data
--- Target database: sunbeam_course_management
---
--- IMPORTANT:
--- 1. Run this script on a fresh/empty database (or review IDs first).
--- 2. The password values below are placeholders, NOT bcrypt hashes.
---    Replace them with bcrypt hashes before testing login.
--- 3. Sample password intended for all sample accounts: Sunbeam@123
--- ============================================================
-
 USE sunbeam_course_management;
 
 SET FOREIGN_KEY_CHECKS = 0;

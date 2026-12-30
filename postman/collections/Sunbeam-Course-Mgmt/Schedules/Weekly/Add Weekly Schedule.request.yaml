@@ -1,0 +1,81 @@
+$kind: http-request
+url: http://localhost:4444/schedule/weekly/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"courseId\": 1,\r
+
+    \    \"moduleId\": 1,\r
+
+    \    \"startDate\": \"2027-01-10\",\r
+
+    \    \"endDate\": \"2027-01-15\",\r
+
+    \    \"workingDays\": [\r
+
+    \        \"monday\",\r
+
+    \        \"tuesday\",\r
+
+    \        \"wednesday\",\r
+
+    \        \"thursday\",\r
+
+    \        \"friday\",\r
+
+    \        \"saturday\"\r
+
+    \    ],\r
+
+    \    \"sessions\": [\r
+
+    \        {\r
+
+    \            \"staffIds\": [\r
+
+    \                2\r
+
+    \            ],\r
+
+    \            \"startTime\": \"10:00\",\r
+
+    \            \"endTime\": \"12:00\",\r
+
+    \            \"sessionType\": \"theory\",\r
+
+    \            \"topic\": \"React Theory\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"staffIds\": [\r
+
+    \                3,\r
+
+    \                4,\r
+
+    \                5\r
+
+    \            ],\r
+
+    \            \"startTime\": \"12:00\",\r
+
+    \            \"endTime\": \"14:00\",\r
+
+    \            \"sessionType\": \"lab\",\r
+
+    \            \"topic\": \"React Practical\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 2000

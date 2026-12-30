@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:4444/logs/:id
+method: PUT
+pathVariables:
+  - key: id
+    value: "2"
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"topicsCovered\": \"React Components, Props, State and Hooks\",\r
+
+    \    \"actualStartTime\": \"10:00\",\r
+
+    \    \"actualEndTime\": \"12:30\",\r
+
+    \    \"hoursCompleted\": 2.5,\r
+
+    \    \"remarks\": \"Added details of additional topics covered.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{staffTokenPriya}}"
+order: 5000

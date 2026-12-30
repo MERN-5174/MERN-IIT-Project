@@ -4,5 +4,5 @@ method: GET
 auth:
   type: bearer
   credentials:
-    token: "{{vault:staffToken}}"
+    token: "{{staffTokenPriya}}"
 order: 2000

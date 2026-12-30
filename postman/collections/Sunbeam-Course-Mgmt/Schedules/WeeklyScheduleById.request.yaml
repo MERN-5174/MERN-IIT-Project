@@ -9,4 +9,4 @@ auth:
   type: bearer
   credentials:
     token: "{{adminToken}}"
-order: 1520
+order: 7000

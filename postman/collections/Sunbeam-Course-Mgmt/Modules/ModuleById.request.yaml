@@ -2,9 +2,11 @@ $kind: http-request
 url: http://localhost:4444/module/:id
 method: GET
 pathVariables:
-  id: "3"
+  - key: id
+    value: "1"
+    description: ""
 auth:
   type: bearer
   credentials:
     token: "{{adminToken}}"
-order: 503
+order: 7000

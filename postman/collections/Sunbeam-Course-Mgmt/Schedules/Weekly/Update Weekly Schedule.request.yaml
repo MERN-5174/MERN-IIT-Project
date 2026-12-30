@@ -1,0 +1,48 @@
+$kind: http-request
+url: http://localhost:4444/schedule/weekly/:id
+method: PUT
+pathVariables:
+  id: "3"
+body:
+  type: json
+  content: |-
+    {
+        "courseId": 1,
+        "moduleId": 1,
+        "startDate": "2027-01-15",
+        "endDate": "2027-01-20",
+        "workingDays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+        ],
+        "sessions": [
+            {
+                "staffIds": [
+                    2
+                ],
+                "startTime": "10:00",
+                "endTime": "12:00",
+                "sessionType": "theory",
+                "topic": "React Theory"
+            },
+            {
+                "staffIds": [
+                    3,
+                    4,
+                    5
+                ],
+                "startTime": "12:00",
+                "endTime": "14:00",
+                "sessionType": "lab",
+                "topic": "React Practical"
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 3000

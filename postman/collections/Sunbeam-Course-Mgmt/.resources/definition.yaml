@@ -18,6 +18,22 @@ variables:
         type: cloud
         secretId: 512bb074-3049-4d6d-86ed-a29544f438b3
         vaultId: 88212180-3fb5-4d66-a1c4-17a99f1fa2bd
+  - key: staffTokenKavita
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: cloud
+        secretId: 92552ecf-86ce-41ab-a7f6-a3e4d01c6da8
+        vaultId: 88212180-3fb5-4d66-a1c4-17a99f1fa2bd
+  - key: staffTokenPriya
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: cloud
+        secretId: 92eabdce-5089-4c2f-b724-1ecbd1cf5ba8
+        vaultId: 88212180-3fb5-4d66-a1c4-17a99f1fa2bd
 auth:
   - id: de3f4bf1-4012-4947-9ae7-22674b89c1a2
     type: jwt

@@ -5,7 +5,7 @@ body:
   type: json
   content: "{\r
 
-    \    \"email\" : \"amit.kulkarni@sunbeam.edu.in\",\r
+    \    \"email\" : \"priya.deshmukh@sunbeam.edu.in\",\r
 
     \    \"password\" : \"Pass@123\" \r
 

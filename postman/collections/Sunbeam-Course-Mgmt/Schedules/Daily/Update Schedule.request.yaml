@@ -1,0 +1,42 @@
+$kind: http-request
+name: Update Schedule
+url: http://localhost:4444/schedule/:id
+method: PUT
+pathVariables:
+  id: "1010"
+body:
+  type: json
+  content: "{\r
+
+    \    \"courseId\": 1,\r
+
+    \    \"moduleId\": 1,\r
+
+    \    \"staffIds\": [\r
+
+    \        3,\r
+
+    \        4,\r
+
+    \        5\r
+
+    \    ],\r
+
+    \    \"scheduleDate\": \"2027-01-11\",\r
+
+    \    \"startTime\": \"14:00\",\r
+
+    \    \"endTime\": \"16:00\",\r
+
+    \    \"sessionType\": \"lab\",\r
+
+    \    \"topic\": \"React Hooks\",\r
+
+    \    \"status\": \"scheduled\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 1000

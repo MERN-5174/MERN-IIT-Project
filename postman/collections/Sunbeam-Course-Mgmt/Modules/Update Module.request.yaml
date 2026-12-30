@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:4444/module/:id
+method: PUT
+pathVariables:
+  - key: id
+    value: "10"
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"moduleName\": \"Advanced React\",\r
+
+    \    \"description\": \"Hooks and Context API\",\r
+
+    \    \"plannedHours\": 30,\r
+
+    \    \"status\": \"ongoing\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 2000

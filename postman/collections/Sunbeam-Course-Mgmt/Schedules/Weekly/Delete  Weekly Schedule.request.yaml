@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:4444/schedule/weekly/:id
+method: DELETE
+pathVariables:
+  - key: id
+    value: "3"
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 1000

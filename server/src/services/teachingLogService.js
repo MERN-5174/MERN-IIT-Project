@@ -43,7 +43,7 @@ async function getLog(logId) {
     `SELECT tl.log_id, tl.schedule_id, tl.staff_id, u.name AS staff_name,
             tl.topics_covered, tl.actual_start_time, tl.actual_end_time,
             tl.hours_completed, tl.remarks, tl.status, tl.rejection_reason,
-            tl.created_at, tl.updated_at
+            tl.submitted_at, tl.updated_at
        FROM teaching_logs tl
        JOIN users u ON u.user_id = tl.staff_id
       WHERE tl.log_id = ?`,
@@ -63,14 +63,14 @@ async function getLog(logId) {
     remarks: row.remarks,
     status: row.status,
     rejectionReason: row.rejection_reason,
-    createdAt: row.created_at,
+    createdAt: row.submitted_at,
     updatedAt: row.updated_at,
   };
 }
 
 async function getLogs(where = "", params = []) {
   const [rows] = await db.execute(
-    `SELECT tl.log_id FROM teaching_logs tl ${where} ORDER BY tl.created_at DESC, tl.log_id DESC`,
+    `SELECT tl.log_id FROM teaching_logs tl ${where} ORDER BY tl.submitted_at DESC, tl.log_id DESC`,
     params,
   );
   const logs = [];

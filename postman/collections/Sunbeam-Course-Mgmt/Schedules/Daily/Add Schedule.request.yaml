@@ -1,0 +1,36 @@
+$kind: http-request
+name: Add Schedule
+url: http://localhost:4444/schedule/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"courseId\": 1,\r
+
+    \    \"moduleId\": 1,\r
+
+    \    \"staffIds\": [\r
+
+    \        2\r
+
+    \    ],\r
+
+    \    \"scheduleDate\": \"2027-01-11\",\r
+
+    \    \"startTime\": \"10:00\",\r
+
+    \    \"endTime\": \"12:00\",\r
+
+    \    \"sessionType\": \"theory\",\r
+
+    \    \"topic\": \"React Components\",\r
+
+    \    \"status\": \"scheduled\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 3000

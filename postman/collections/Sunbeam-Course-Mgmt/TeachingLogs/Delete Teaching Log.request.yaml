@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:4444/logs/:id
+method: DELETE
+pathVariables:
+  - key: id
+    value: "4"
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{staffTokenPriya}}"
+order: 9000

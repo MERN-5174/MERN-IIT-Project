@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:4444/module/:id
+method: DELETE
+pathVariables:
+  id: "10"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 4000

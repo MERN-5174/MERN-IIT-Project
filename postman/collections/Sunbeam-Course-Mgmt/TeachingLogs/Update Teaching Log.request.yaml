@@ -1,0 +1,28 @@
+$kind: http-request
+url: http://localhost:4444/logs/:id
+method: PUT
+pathVariables:
+  - key: id
+    value: "7"
+body:
+  type: json
+  content: "{\r
+
+    \    \"scheduleId\": 1004,\r
+
+    \    \"topicsCovered\": \"React component lifecycle and hooks\",\r
+
+    \    \"actualStartTime\": \"10:00\",\r
+
+    \    \"actualEndTime\": \"12:00\",\r
+
+    \    \"hoursCompleted\": 2,\r
+
+    \    \"remarks\": \"Covered as planned\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{staffTokenPriya}}"
+order: 7000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:4444/logs/add
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "scheduleId": 1004,
+        "topicsCovered": "React component lifecycle and hooks",
+        "actualStartTime": "10:00",
+        "actualEndTime": "13:00",
+        "hoursCompleted": 3,
+        "remarks": "Covered as planned"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{staffTokenPriya}}"
+order: 8000

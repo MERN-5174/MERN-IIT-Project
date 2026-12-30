@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:4444/logs/:id/review
+method: PUT
+pathVariables:
+  - key: id
+    value: "6"
+    description: ""
+body:
+  type: json
+  content: "// {\r
+
+    //     \"status\":\"rejected\",\r
+
+    //     \"rejectionReason\":\"Please provide more details about the topics covered.\"\r
+
+    // }\r
+
+    {\r
+
+    \    \"status\":\"approved\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 6000
